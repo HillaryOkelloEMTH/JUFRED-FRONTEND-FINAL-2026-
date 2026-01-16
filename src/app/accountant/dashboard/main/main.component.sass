@@ -1,0 +1,136 @@
+.info-box7 h4
+  color: black
+
+.custom-badge 
+  position: relative
+  width: 250px
+  height: 180px
+  background: linear-gradient(135deg, #005e33, #00a755) // Keep the green shades but add more contrast
+  color: #ffffff
+  padding: 20px
+  text-align: center
+  border-radius: 20% // Make the badge circular for a smoother look
+  margin-bottom: 20px
+  overflow: hidden
+  transition: transform 0.3s ease, box-shadow 0.3s ease
+
+  &:hover
+    transform: scale(1.05) // Slight zoom on hover for a dynamic feel
+    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35), 0 0 25px rgba(40, 167, 69, 0.7)
+  
+  // Icon inside the badge
+  .badge-icon i
+    font-size: 70px
+    color: #ffdd57 // Golden yellow for the icon to give it a premium look
+    margin-bottom: 12px
+    text-shadow: 0 5px 10px rgba(0, 0, 0, 0.4) // Heavier shadow for the icon
+  
+  // Text inside the badge
+  .badge-text h4
+    font-size: 22px
+    margin: 0
+    letter-spacing: 1.5px
+    color: #000000
+
+  .badge-text p
+    font-size: 16px
+    color: #d4edda
+    margin: 0
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2)
+
+  // Pointed bottom shape (like a ribbon)
+  &::after
+    content: ""
+    position: absolute
+    bottom: -30px
+    left: 50%
+    width: 0
+    height: 0
+    border-left: 90px solid transparent
+    border-right: 90px solid transparent
+    border-top: 40px solid #218838
+    transform: translateX(-50%)
+
+  // Ribbon on top of the badge for extra detail
+  .custom-ribbon
+    position: absolute
+    top: -20px
+    left: 50%
+    transform: translateX(-50%)
+    background-color: #ffdd57 // Matches the golden icon color
+    padding: 8px 35px
+    color: white
+    font-weight: bold
+    border-radius: 8px
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3)
+  
+  // Add a soft glowing pulse effect to the badge
+  @keyframes pulse
+    0%
+      box-shadow: 0 0 20px rgba(40, 167, 69, 0.5)
+    50%
+      box-shadow: 0 0 40px rgba(40, 167, 69, 0.7)
+    100%
+      box-shadow: 0 0 20px rgba(40, 167, 69, 0.5)
+
+  animation: pulse 2.5s infinite
+.top-product-icon 
+  color: gold  
+
+.top-category-icon 
+  color:#FF5722
+
+.large-font 
+  font-size: 2.1rem
+
+.leaderboard-icon 
+  color: #ffd700   
+
+.revenue-container 
+  display: flex
+  flex-direction: column
+  gap: 10px
+
+.revenue-item 
+  display: flex
+  justify-content
+  align-items
+
+.subtitle 
+  font-size: 14px
+  font-weight: bold
+  color: #00bfa5
+  margin-right: 10px
+
+.revenue-value 
+  font-size: 16px
+  font-weight: bold
+  color: #fff
+  word-wrap: break-word
+  max-width: 100%
+
+.leaderboard-box 
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease
+
+.leaderboard-box:hover 
+  transform: scale(1.05)
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35), 0 0 25px rgba(40, 167, 69, 0.7)
+  background: linear-gradient(135deg, #218838, #3cba65)
+
+.order-info-box7 
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease
+
+.order-info-box7:hover 
+  transform: scale(1.05)
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35), 0 0 25px rgba(40, 167, 69, 0.7)
+  background: linear-gradient(135deg, #218838, #3cba65)
+
+.subheading-color 
+  color: #00bfa5
+
+
+
+
+
+
+

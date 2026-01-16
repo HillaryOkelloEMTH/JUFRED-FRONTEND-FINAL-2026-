@@ -1,0 +1,192 @@
+<section class="content">
+  <div class="content-block">
+    <div class="block-header">
+      <!-- breadcrumb -->
+      <app-breadcrumb [title]="'Dashboard'" [items]="['Home']" [active_item]="'Dashboard'">
+      </app-breadcrumb>
+    </div>
+    <div class="row">
+          <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+            <div class="card card-statistic-2">
+          <div class="clearfix">
+              <div class="card-right">
+                  <div>
+                      <h5 class="float-end"> Milk Received (Ltrs)</h5>
+                  </div>
+                  <div class="m-r-10 m-l-10">
+                      <h3 class="font-weight-bold float-end mb-0">{{milkQuantity | number
+                          : '1.2-2' }}</h3>
+                  </div>
+              </div>
+          </div>
+          <div class="card-chart">
+              <canvas baseChart [chartType]="'line'" [datasets]="cardChart2Data"
+                  [labels]="cardChart2Label" [options]="cardChart2" [legend]="true">
+              </canvas>
+          </div>
+      </div>
+      </div>
+
+      <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+        <div class="card card-statistic-2">
+          <div class="clearfix">
+              <div class="card-right">
+                  <div>
+                      <h5 class="float-end">Daily Average</h5>
+                  </div>
+                  <div class="m-r-10 m-l-10">
+                      <h3 class="font-weight-bold float-end mb-0">{{damount | number :'1.2-2'  }}</h3>
+                  </div>
+              </div>
+          </div>
+          <div class="card-chart">
+              <canvas baseChart [chartType]="'line'" [datasets]="cardChart2Data"
+                  [labels]="cardChart2Label" [options]="cardChart2" [legend]="true">
+              </canvas>
+          </div>
+        </div>
+    </div>
+    <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+      <div class="card card-statistic-2">
+        <div class="clearfix">
+            <div class="card-right">
+                <div>
+                    <h5 class="float-end">Monthly Collections</h5>
+                </div>
+                <div class="m-r-10 m-l-10">
+                    <h3 class="font-weight-bold float-end mb-0">{{damount | number :'1.2-2'  }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="card-chart">
+            <canvas baseChart [chartType]="'line'" [datasets]="cardChart2Data"
+                [labels]="cardChart2Label" [options]="cardChart2" [legend]="true">
+            </canvas>
+        </div>
+      </div>
+  </div>
+  <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+    <div class="card card-statistic-2">
+      <div class="clearfix">
+          <div class="card-right">
+              <div>
+                  <h5 class="float-end">Monthly Dispatch</h5>
+              </div>
+              <div class="m-r-10 m-l-10">
+                  <h3 class="font-weight-bold float-end mb-0">{{damount | number :'1.2-2'  }}</h3>
+              </div>
+          </div>
+      </div>
+      <div class="card-chart">
+          <canvas baseChart [chartType]="'line'" [datasets]="cardChart2Data"
+              [labels]="cardChart2Label" [options]="cardChart2" [legend]="true">
+          </canvas>
+      </div>
+    </div>
+  </div>
+</div>
+  <!-- Widgets -->
+    <div class="row" *ngIf="loaded">
+      <div class="col-lg-2 col-sm-4">
+        <div class="info-box7 bg-c-brown order-info-box7" matTooltip="System Users" routerLink="/admin/users">
+          <div class="info-box7-block">
+            <h4 class="m-b-20">Users</h4>
+            <h2 class="text-end"><span class="float-start">{{users}}</span><i class="fas fa-th"></i></h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-sm-4">
+        <div class="info-box7 bg-c-brown order-info-box7" matTooltip="All Teams Maintained" routerLink="/admin/teams">
+          <div class="info-box7-block">
+            <h4 class="m-b-20">Teams</h4>
+            <h2 class="text-end"><span class="float-start">{{teams}}</span><i class="fas fa-th"></i></h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-sm-4">
+        <div class="info-box7 bg-c-brown order-info-box7" matTooltip="All Departments" routerLink="/admin/departments">
+          <div class="info-box7-block">
+            <h4 class="m-b-20">Departments</h4>
+            <h2 class="text-end"><span class="float-start">{{departments}}</span><i class="fas fa-th"></i></h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-sm-4">
+        <div class="info-box7 bg-c-brown order-info-box7" matTooltip="All Subsidiaries"
+          routerLink="/admin/subsidiaries">
+          <div class="info-box7-block">
+            <h4 class="m-b-20">Subsidiaries</h4>
+            <h2 class="text-end"><span class="float-start">{{subsidiaries}}</span><i class="fas fa-th"></i></h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-sm-4">
+        <div class="info-box7 bg-c-brown order-info-box7" matTooltip="Meeting Categories"
+          routerLink="/admin/meetingcategories">
+          <div class="info-box7-block">
+            <h4 class="m-b-20">Categories</h4>
+            <h2 class="text-end"><span class="float-start">{{meetingCategories}}</span><i class="fas fa-th"></i></h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-sm-4">
+        <div class="info-box7 bg-c-brown order-info-box7" matTooltip="Action Types" routerLink="/admin/actiontypes">
+          <div class="info-box7-block">
+            <h4 class="m-b-20">Types</h4>
+            <h2 class="text-end"><span class="float-start">{{actionTypes}}</span><i class="fas fa-th"></i></h2>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="row">
+      <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+        <app-collections-per-user></app-collections-per-user>
+      </div>
+      <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+        <app-users-per-department></app-users-per-department>
+      </div>
+    </div> -->
+    <div class="row">
+      <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+        <app-collector-collections></app-collector-collections>
+      </div>
+      <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+        <app-collector-collections-milk-price></app-collector-collections-milk-price>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+        <app-milk-collection-quantity-against-price></app-milk-collection-quantity-against-price>
+      </div>
+      <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+        <app-collector-collections-count></app-collector-collections-count>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+        <app-collector-collections-in-quantity-per-session></app-collector-collections-in-quantity-per-session>
+      </div>
+      <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+        <app-collector-collections-in-price-per-session></app-collector-collections-in-price-per-session>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+        <app-collector-collections-per-date></app-collector-collections-per-date>
+      </div>
+      <!-- <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+        <app-milk-qauntity-per-location></app-milk-qauntity-per-location>
+      </div> -->
+      <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+        <app-collections-quantity></app-collections-quantity>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+        <app-collections-price></app-collections-price>
+      </div>
+      
+    </div>
+  </div>
+</section>

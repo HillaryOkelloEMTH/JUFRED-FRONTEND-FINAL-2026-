@@ -1,0 +1,51 @@
+<div class="row">
+  <div class="col-lg-12 col-sm-12">
+    <app-dailysales-linechart></app-dailysales-linechart>
+  </div>
+  
+  
+      <!-- <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+        <app-yearly-sales></app-yearly-sales>
+      </div> -->
+</div>
+<div class="row">
+  <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+    <div class="card">
+      <div class ="header">
+        <h2>Payment Mode Breakdown</h2>
+      </div>
+      <form [formGroup]="paymentModeForm">
+        <div class="row mx-3">
+          <div class="col-4">
+            <mat-form-field appearance="legacy">
+              <mat-label>Select year</mat-label>
+              <mat-select (selectionChange)="onSelectYear($event)" formControlName="year">
+                <mat-option *ngFor="let item of chartDispType" [value]="item">{{ item }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col-4">
+            <mat-form-field appearance="legacy">
+              <mat-label>Select month</mat-label>
+              <mat-select (selectionChange)="onSelectMonth($event)" formControlName="month">
+                <mat-option *ngFor="let item of monthsArray" [value]="item.value">{{ item.name }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+      </form>
+      <div class="card-body">
+        <canvas baseChart 
+          [data]="pieChartData" 
+          [labels]="pieChartLabels" 
+          [chartType]="pieChartType" 
+          [options]="pieChartOptions">
+        </canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+   <app-yearly-sales></app-yearly-sales>
+  </div>
+  </div>
+  

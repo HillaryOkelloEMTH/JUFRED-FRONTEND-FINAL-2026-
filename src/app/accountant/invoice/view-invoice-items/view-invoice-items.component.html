@@ -1,0 +1,112 @@
+
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="body">
+                
+                <div class="table-responsive">
+                
+                    <div class="materialTableHeader">
+                        
+                        <div class="row">
+                            <div class="col-8">
+                                
+                                <ul class="header-buttons-left ms-0">
+                                    <li class="dropdown">
+                                        <h2>Items</h2>
+                                    </li>
+                                    <li class="dropdown m-l-20">
+                                        <label for="search-input">
+                                          <i class="material-icons search-icon">search</i>
+                                        </label>
+                                        <input
+                                          id="search-input"
+                                          placeholder="Search"
+                                          type="text"
+                                          style="text-transform: capitalize;"
+                                          (keyup)="applyFilter($event)"
+                                          class="browser-default search-field"
+                                          aria-label="Search box"
+                                        />
+                                      </li>
+                                      
+                                </ul>
+                            </div>
+                            
+                        </div>
+                    </div>
+                
+                    <mat-table #table matTableExporter [dataSource]="dataSource" matSort class="mat-cell"
+                        #exporter="matTableExporter">
+
+                        
+                        <ng-container matColumnDef="id">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header
+                                class="psl-3 tbl-col-width-per-35">Id</mat-header-cell>
+                            <mat-cell *matCellDef="let row; let i = index"
+                                class="psl-3 tbl-col-width-per-35">{{
+                                i + 1 }}</mat-cell>
+                        </ng-container>
+
+                        <ng-container matColumnDef="quantity">
+                            <mat-header-cell *matHeaderCellDef
+                                mat-sort-header
+                                class="column-nowrap psl-3 tbl-col-width-per-80">Quantity</mat-header-cell>
+                            <mat-cell *matCellDef="let item"
+                                class="column-nowrap psl-3 tbl-col-width-per-80">
+                                {{ item.quantity }}
+                            </mat-cell>
+                          </ng-container>
+
+                        <ng-container matColumnDef="name">
+                            <mat-header-cell *matHeaderCellDef
+                                mat-sort-header
+                                class="column-nowrap psl-3 tbl-col-width-per-80">Product</mat-header-cell>
+                            <mat-cell *matCellDef="let item"
+                                class="column-nowrap psl-3 tbl-col-width-per-80">
+                                {{ item.sku.product.name }}
+                            </mat-cell>
+                        </ng-container>
+                        <ng-container matColumnDef="unit">
+                          <mat-header-cell *matHeaderCellDef
+                              mat-sort-header
+                              class="column-nowrap psl-3 tbl-col-width-per-80">Unit</mat-header-cell>
+                          <mat-cell *matCellDef="let item"
+                              class="column-nowrap psl-3 tbl-col-width-per-80">
+                              {{ item.sku.unit }}
+                          </mat-cell>
+                      </ng-container>
+
+                      <ng-container matColumnDef="price">
+                        <mat-header-cell *matHeaderCellDef
+                            mat-sort-header
+                            class="column-nowrap psl-3 tbl-col-width-per-80">Price</mat-header-cell>
+                        <mat-cell *matCellDef="let item"
+                            class="column-nowrap psl-3 tbl-col-width-per-80">
+                            {{item.sku.priceList.price}}
+                        </mat-cell>
+                    </ng-container>
+
+                        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                        <mat-row *matRowDef="let item; columns: displayedColumns">
+                        </mat-row>
+                    </mat-table> 
+
+                    <!-- Loading spinner -->
+                    <div *ngIf="isLoading" class="tbl-spinner">
+                        <mat-progress-spinner color="primary" [diameter]="50" mode="indeterminate">
+                        </mat-progress-spinner>
+                    </div>
+
+                    <div class="tbl-spinner" *ngIf="isdata==false && !isLoading">
+                        <h4>0 Records Found</h4>
+                    </div>
+
+                    <mat-paginator #paginator [pageIndex]="0" [pageSize]="5"
+                        [pageSizeOptions]="[5, 10, 25, 100]">
+                    </mat-paginator>
+                </div>
+            </div>
+    </div>
+</div>
+
+

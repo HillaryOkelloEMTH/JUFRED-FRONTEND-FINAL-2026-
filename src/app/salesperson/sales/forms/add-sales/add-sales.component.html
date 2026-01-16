@@ -1,0 +1,135 @@
+<div class="content-block bg">
+    <div class="row clearfix bg">
+        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+            <div class="card">
+                <div class="modalHeader">
+                    <div class="editRowModal">
+                        <div class="modalHeader clearfix">
+                            <div class="modalHeader clearfix">
+                                <div class="modal-about">
+                                    <div class="font-weight-bold p-t-5 font-17">
+                                        Add Sales
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button mat-icon-button (click)="dialogRef.close()" aria-label="Close dialog">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </div>
+                <div mat-dialog-content>
+                    <form class="register-form m-4" [formGroup]="salesRegistrationForm">
+                        <div class="row">
+                            <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                                <mat-form-field class="example-full-width" appearance="outline">
+                                    <mat-label>Sales Person ID</mat-label>
+                                    <input matInput formControlName="spName" required>
+                                    <mat-icon matSuffix (click)="selectSalespersonID()">search</mat-icon>
+                                    <mat-error *ngIf="salesRegistrationForm.get('spName').hasError('required')">
+                                        Sales Person ID is required
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                                <mat-form-field class="example-full-width" appearance="outline">
+                                    <mat-label>Customer </mat-label>
+                                    <input matInput formControlName="customerName" required readonly>
+                                    <mat-icon matSuffix (click)="selectCustomerCode()">search</mat-icon>
+                                    <mat-error *ngIf="salesRegistrationForm.get('customerName').hasError('required')">Customer is required</mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                                <mat-form-field class="example-full-width" appearance="outline">
+                                    <mat-label>Payment Mode</mat-label>
+                                    <mat-select formControlName="paymentMode" required>
+                                        <mat-option value="CHEQUE">Cheque</mat-option>
+                                        <mat-option value="MPESA">M-pesa</mat-option>
+                                        <mat-option value="CASH">Cash</mat-option>
+                                        <mat-option value="CREDIT">Credit</mat-option>
+                                     </mat-select>
+                                    <mat-error *ngIf="salesRegistrationForm.get('paymentMode').hasError('required')">Payment Mode is required</mat-error>
+                                </mat-form-field>
+                            </div>                     
+                         </div>
+
+                        <div class="row">
+                            <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                                <mat-form-field class="example-full-width" appearance="outline">
+                                    <mat-label>Amount</mat-label>
+                                    <input matInput formControlName="amount" required>
+                                    <mat-error *ngIf="salesRegistrationForm.get('amount').hasError('required')">The Amount is required</mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                                <mat-form-field class="example-full-width" appearance="outline">
+                                    <mat-label>Date</mat-label>
+                                    <input matInput [matDatepicker]="picker" formControlName="date" required readonly />
+                                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                                    <mat-datepicker #picker></mat-datepicker>
+                                    <mat-error *ngIf="salesRegistrationForm.get('date').hasError('required')">
+                                        Date is required
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <!-- Iterate over items array -->
+                        <div formArrayName="items">
+                            <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
+                                <div class="row">
+                                    <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                                        <mat-form-field class="example-full-width" appearance="outline">
+                                            <mat-label>Quantity</mat-label>
+                                            <input matInput formControlName="quantity" required>
+                                            <mat-error *ngIf="item.get('quantity').hasError('required')">
+                                                Quantity is required
+                                            </mat-error>
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                                        <mat-form-field class="example-full-width" appearance="outline">
+                                            <mat-label>SKU Code</mat-label>
+                                            <input matInput formControlName="skuCode" readonly required>
+                                            <mat-icon matSuffix (click)="selectSkuUnit()">search</mat-icon>
+                                            <mat-error *ngIf="item.get('skuCode').hasError('required')">
+                                                SKU Code is required
+                                            </mat-error>
+                                        </mat-form-field>
+                                    </div>
+                               
+                                    <div class="col-xl-2 col-lg-2 col-md-12 col-sm-12 mb-2">
+                                        <button mat-icon-button color="primary" (click)="addItem(i)">
+                                          <mat-icon>add</mat-icon>
+                                        </button>
+                                      </div>
+                                    <div class="col-xl-2 col-lg-2 col-md-12 col-sm-12 mb-0">
+                                        <button mat-icon-button color="warn" (click)="removeItem(i)">
+                                            <mat-icon>remove</mat-icon>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                      
+
+                        <div class="row">
+                            <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-2">
+                                <div class="example-button-row">
+                                    <button mat-raised-button color="warn" (click)="close()" tabindex="-1">
+                                        Cancel
+                                    </button>
+                                    <button mat-raised-button color="primary" [disabled]="!salesRegistrationForm.valid"
+                                        (click)="onSubmit()">
+                                        <span *ngIf="isLoading" class="spinner-border spinner-border-sm mr-1"></span>
+                                        <b>Submit</b>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

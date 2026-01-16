@@ -1,0 +1,94 @@
+<div class="content-block bg">
+    <div class="row clearfix bg">
+        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+            <div class="card">
+                <div class="modalHeader">
+                    <div class="editRowModal">
+                        <div class="modalHeader clearfix">
+                            <div class="modalHeader clearfix">
+                                <div class="modal-about">
+                                    <div class="font-weight-bold p-t-5 font-17">
+                                        Add Payments
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button mat-icon-button (click)="dialogRef.close()" aria-label="Close dialog">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </div>
+                <div mat-dialog-content>
+                    <form class="register-form m-4" [formGroup]="paymentsRegistrationForm">
+                        <div class="row">
+                            <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                                <mat-form-field class="example-full-width" appearance="outline">
+                                    <mat-label>Amount</mat-label>
+                                    <input matInput formControlName="amount" required>
+                                <mat-error *ngIf="paymentsRegistrationForm.get('amount').hasError('required')">
+                                        The Amount is required
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                                <mat-form-field class="example-full-width" appearance="outline">
+                                    <mat-label>Description </mat-label>
+                                    <input matInput formControlName="description" required >
+                                <mat-error *ngIf="paymentsRegistrationForm.get('description').hasError('required')">The Description is required</mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                                <mat-form-field class="example-full-width" appearance="outline">
+                                    <mat-label>Payment Mode</mat-label>
+                                    <mat-select formControlName="paymentMode" required>
+                                        <mat-option *ngFor="let pymnt of payments" [value]="pymnt">{{pymnt}}</mat-option>
+                                    </mat-select>
+                                    <mat-error *ngIf="paymentsRegistrationForm.get('paymentMode').hasError('required')">Payment Mode is required</mat-error>
+                                </mat-form-field>
+                            </div>                     
+                         </div>
+
+                        <div class="row">
+                        <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                                <mat-form-field class="example-full-width" appearance="outline">
+                                    <mat-label>Payment Date</mat-label>
+                                    <input matInput [matDatepicker]="picker" formControlName="date" required readonly />
+                                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                                    <mat-datepicker #picker></mat-datepicker>
+                                    <mat-error *ngIf="paymentsRegistrationForm.get('date').hasError('required')">
+                                        Date is required
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                                <mat-form-field class="example-full-width" appearance="outline">
+                                    <mat-label>Sale </mat-label>
+                                    <input matInput formControlName="saleDetails" required readonly>
+                                    <mat-icon matSuffix (click)="selectSaleDetails()">search</mat-icon>
+                                    <mat-error *ngIf="paymentsRegistrationForm.get('saleDetails').hasError('required')">Sale Details is required</mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>                     
+                      
+
+                        <div class="row">
+                            <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-2">
+                                <div class="example-button-row">
+                                    <button mat-raised-button color="warn" (click)="close()" tabindex="-1">
+                                        Cancel
+                                    </button>
+                                    <button mat-raised-button color="primary" [disabled]="!paymentsRegistrationForm.valid"
+                                        (click)="onSubmit()">
+                                        <span *ngIf="isLoading" class="spinner-border spinner-border-sm mr-1"></span>
+                                        <b>Submit</b>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

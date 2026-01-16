@@ -1,0 +1,585 @@
+    <div class="row">
+      <div class="col-lg-3 col-sm-4">
+        <div
+          class="info-box7 bg-c-brown order-info-box7"
+          matTooltip="total amount"
+            >
+          <div class="info-box7-block">
+            <h4 class="m-b-20">Total Amount</h4>
+            <h2 class="text-end">
+              <span class="float-start">{{
+                totalSalesAmount | currency : "KSH " : "symbol" : "1.0-0"
+              }}</span
+              ><i class="fas fa-th"></i>
+            </h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-sm-4">
+        <div
+          class="info-box7 bg-c-brown order-info-box7"
+          matTooltip="paid amount"
+     
+        >
+          <div class="info-box7-block">
+            <h4 class="m-b-20">Paid Amount</h4>
+            <p class="text-end">
+              <span class="float-start">
+                Credit:&nbsp;
+                {{ creditSalesAmount| currency : "KSH" : "symbol" : "1.0-0" }}
+                <br />
+              </span>
+              <i class="fa fa-th"></i>
+            </p>
+            <p>
+              <span class="float-start">
+                Paid:&nbsp;
+                {{ totalPaidAmount | currency : "KSH " : "symbol" : "1.0-0" }}
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-sm-4">
+        <div
+          class="info-box7 bg-c-brown order-info-box7"
+          matTooltip="sales count"
+          routerLink="/staff/farmers/farmers"
+        >
+          <div class="info-box7-block">
+            <h4 class="m-b-20">Sales Count</h4>
+            <h2 class="text-end">
+              <span class="float-start">{{ totalSalesCount }}</span
+              ><i class="fas fa-th"></i>
+            </h2>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <mat-progress-bar
+        mode="indeterminate"
+        *ngIf="isLoading"
+      ></mat-progress-bar>
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="card">
+          <div class="body">
+            <div class="table-responsive">
+              <div class="materialTableHeader">
+                <div class="row">
+                  <div class="col-10">
+                    <ul class="header-buttons-left ms-0">
+                      <li class="dropdown">
+                        <h2>Sales</h2>
+                      </li>
+
+                      <li>
+                        <div class="m-l-10" matTooltip="Refresh">
+                          <button
+                            mat-mini-fab
+                            color="primary"
+                            (click)="onRefresh()"
+                          >
+                            <mat-icon class="col-white">refresh</mat-icon>
+                          </button>
+                        </div>
+                      </li>
+                      <li class="dropdown m-l-15">
+                        <label for="search-input"
+                          ><i class="material-icons search-icon"
+                            >search</i
+                          ></label
+                        >
+                        <input
+                          placeholder="Search"
+                          type="text"
+                          style="text-transform: capitalize"
+                          (keyup)="applyFilter($event)"
+                          class="browser-default search-field"
+                          aria-label="Search box"
+                        />
+                      </li>
+                      <li class="dropdown m-l-5">
+                        <mat-form-field>
+                          <mat-label>Filter By</mat-label>
+                          <mat-select
+                            [(ngModel)]="filterBy"
+                            (selectionChange)="onFilterChange($event.value)"
+                          >
+                            <mat-option value="Customer&DateRange"
+                              ><b>Customer & DateRange</b></mat-option
+                            >
+                            <mat-option value="SalesRep&DateRange"
+                              ><b>SalesRep & DateRange</b></mat-option
+                            >
+                            <mat-option value="dateRange"
+                              ><b>Date Range</b></mat-option
+                            >
+                          </mat-select>
+                        </mat-form-field>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="col-2">
+                    <ul class="header-buttons">
+                      <li>
+                        <div class="export-button m-l-10" matTooltip="XLSX">
+                          <img
+                            src="assets/images/icons/xlsx.png"
+                            alt=""
+                            (click)="
+                              exporter.exportTable('xlsx', {
+                                fileName: 'all-prices',
+                                sheet: 'sheet1'
+                              })
+                            "
+                          />
+                        </div>
+                      </li>
+                      <li>
+                        <div class="export-button m-l-10" matTooltip="CSV">
+                          <img
+                            src="assets/images/icons/csv.png"
+                            alt=""
+                            (click)="exporter.exportTable('csv')"
+                          />
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="row"
+                *ngIf="
+                  filterBy === 'Customer&DateRange' ||
+                  filterBy === 'SalesRep&DateRange' ||
+                  filterBy === 'dateRange'
+                "
+              >
+                <form [formGroup]="filterform">
+                  <mat-form-field
+                    class="m-l-5"
+                    *ngIf="selectedFilter === 'Customer&DateRange'"
+                  >
+                    <mat-label>Start Date</mat-label>
+                    <input
+                      matInput
+                      [matDatepicker]="sPicker"
+                      placeholder="Start date"
+                      formControlName="from"
+                    />
+                    <mat-datepicker-toggle
+                      matSuffix
+                      [for]="sPicker"
+                    ></mat-datepicker-toggle>
+                    <mat-datepicker #sPicker></mat-datepicker>
+                  </mat-form-field>
+
+                  <mat-form-field
+                    class="m-l-5"
+                    *ngIf="selectedFilter === 'Customer&DateRange'"
+                  >
+                    <mat-label>End Date</mat-label>
+                    <input
+                      matInput
+                      [matDatepicker]="ePicker"
+                      placeholder="End date"
+                      formControlName="to"
+                    />
+                    <mat-datepicker-toggle
+                      matSuffix
+                      [for]="ePicker"
+                    ></mat-datepicker-toggle>
+                    <mat-datepicker #ePicker></mat-datepicker>
+                  </mat-form-field>
+                  <mat-form-field
+                    class="m-l-5"
+                    *ngIf="selectedFilter === 'Customer&DateRange'"
+                  >
+                    <input matInput formControlName="customer" readonly />
+                    <mat-icon matSuffix (click)="filterByCustomer()"
+                      >search</mat-icon
+                    >
+                  </mat-form-field>
+                  <mat-form-field
+                    class="m-l-5"
+                    *ngIf="selectedFilter === 'SalesRep&DateRange'"
+                  >
+                    <mat-label>Start Date</mat-label>
+                    <input
+                      matInput
+                      [matDatepicker]="strtPicker"
+                      placeholder="Start date"
+                      formControlName="startDt"
+                    />
+                    <mat-datepicker-toggle
+                      matSuffix
+                      [for]="strtPicker"
+                    ></mat-datepicker-toggle>
+                    <mat-datepicker #strtPicker></mat-datepicker>
+                  </mat-form-field>
+
+                  <mat-form-field
+                    class="m-l-5"
+                    *ngIf="selectedFilter === 'SalesRep&DateRange'"
+                  >
+                    <mat-label>End Date</mat-label>
+                    <input
+                      matInput
+                      [matDatepicker]="edPicker"
+                      placeholder="End date"
+                      formControlName="endDte"
+                    />
+                    <mat-datepicker-toggle
+                      matSuffix
+                      [for]="edPicker"
+                    ></mat-datepicker-toggle>
+                    <mat-datepicker #edPicker></mat-datepicker>
+                  </mat-form-field>
+
+                  <mat-form-field
+                    class="m-l-5"
+                    *ngIf="selectedFilter === 'SalesRep&DateRange'"
+                  >
+                    <input matInput formControlName="salesperson" readonly />
+                    <mat-icon matSuffix (click)="filterBySalesperson()"
+                      >search</mat-icon
+                    >
+                  </mat-form-field>
+                  <mat-form-field
+                    class="m-l-5"
+                    *ngIf="selectedFilter === 'dateRange'"
+                  >
+                    <mat-label>Start Date</mat-label>
+                    <input
+                      matInput
+                      [matDatepicker]="startPicker"
+                      placeholder="Start date"
+                      formControlName="startDate"
+                    />
+                    <mat-datepicker-toggle
+                      matSuffix
+                      [for]="startPicker"
+                    ></mat-datepicker-toggle>
+                    <mat-datepicker #startPicker></mat-datepicker>
+                  </mat-form-field>
+
+                  <mat-form-field
+                    class="m-l-5"
+                    *ngIf="selectedFilter === 'dateRange'"
+                  >
+                    <mat-label>End Date</mat-label>
+                    <input
+                      matInput
+                      [matDatepicker]="endPicker"
+                      placeholder="End date"
+                      formControlName="endDate"
+                      (dateChange)="filterByDate()"
+                    />
+                    <mat-datepicker-toggle
+                      matSuffix
+                      [for]="endPicker"
+                    ></mat-datepicker-toggle>
+                    <mat-datepicker #endPicker></mat-datepicker>
+                  </mat-form-field>
+                </form>
+              </div>
+              <mat-table
+                #table
+                matTableExporter
+                [dataSource]="dataSource"
+                matSort
+                class="mat-cell"
+                #exporter="matTableExporter"
+              >
+                <!-- Checkbox Column -->
+                <ng-container matColumnDef="select">
+                  <mat-header-cell
+                    *matHeaderCellDef
+                    [ngClass]="'tbl-col-width-per-6'"
+                  >
+                    <mat-checkbox
+                      (change)="$event ? masterToggle() : null"
+                      [checked]="selection.hasValue() && isAllSelected()"
+                      [indeterminate]="selection.hasValue() && !isAllSelected()"
+                      [ngClass]="'tbl-checkbox'"
+                    >
+                    </mat-checkbox>
+                  </mat-header-cell>
+                  <mat-cell
+                    *matCellDef="let row"
+                    [ngClass]="'tbl-col-width-per-6'"
+                  >
+                    <mat-checkbox
+                      (click)="$event.stopPropagation()"
+                      (change)="$event ? selection.toggle(row) : null"
+                      [checked]="selection.isSelected(row)"
+                      [ngClass]="'tbl-checkbox'"
+                    >
+                    </mat-checkbox>
+                  </mat-cell>
+                </ng-container>
+                <!-- ID Column -->
+                <ng-container matColumnDef="id">
+                  <mat-header-cell
+                    class="table-img tbl-col-width-per-8"
+                    *matHeaderCellDef
+                    mat-sort-header
+                    >#</mat-header-cell
+                  >
+                  <mat-cell
+                    class="table-img tbl-col-width-per-8"
+                    *matCellDef="let element; let i = index"
+                    [class.odd-row]="i % 2"
+                    [class.even-row]="!(i % 2)"
+                    >{{ i + 1 }}</mat-cell
+                  >
+                </ng-container>
+                <ng-container matColumnDef="totalAmt">
+                  <mat-header-cell
+                    *matHeaderCellDef
+                    mat-sort-header
+                    class="table-img tbl-col-width-per-12"
+                    >Amount
+                  </mat-header-cell>
+                  <mat-cell
+                    *matCellDef="let row; let i = index"
+                    [class.odd-row]="i % 2"
+                    [class.even-row]="!(i % 2)"
+                    class="column-nowrap tbl-col-width-per-12"
+                  >
+                    {{ row.totalAmt }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="customerCode">
+                  <mat-header-cell
+                    *matHeaderCellDef
+                    mat-sort-header
+                    class="table-img tbl-col-width-per-16"
+                    >customer Code
+                  </mat-header-cell>
+                  <mat-cell
+                    *matCellDef="let row; let i = index"
+                    [class.odd-row]="i % 2"
+                    [class.even-row]="!(i % 2)"
+                    class="column-nowrap tbl-col-width-per-12"
+                  >
+                    {{ row.customerCode }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="saleDate">
+                  <mat-header-cell
+                    *matHeaderCellDef
+                    mat-sort-header
+                    class="table-img tbl-col-width-per-12"
+                    >Date
+                  </mat-header-cell>
+                  <mat-cell
+                    *matCellDef="let row; let i = index"
+                    [class.odd-row]="i % 2"
+                    [class.even-row]="!(i % 2)"
+                    class="column-nowrap tbl-col-width-per-12"
+                  >
+                    {{ row.saleDate | date }}
+                  </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="customerName">
+                  <mat-header-cell
+                    *matHeaderCellDef
+                    mat-sort-header
+                    class="table-img tbl-col-width-per-12"
+                    >Name</mat-header-cell
+                  >
+                  <mat-cell
+                    *matCellDef="let row; let i = index"
+                    [class.odd-row]="i % 2"
+                    [class.even-row]="!(i % 2)"
+                    class="column-nowrap tbl-col-width-per-12"
+                  >
+                    {{ row.customerName }}
+                  </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="code">
+                  <mat-header-cell
+                    *matHeaderCellDef
+                    mat-sort-header
+                    class="table-img tbl-col-width-per-20"
+                    >Code</mat-header-cell
+                  >
+                  <mat-cell
+                    *matCellDef="let row; let i = index"
+                    [class.odd-row]="i % 2"
+                    [class.even-row]="!(i % 2)"
+                    class="tbl-col-width-per-20"
+                  >
+                    {{ row.code }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="paymentMode">
+                  <mat-header-cell
+                    *matHeaderCellDef
+                    mat-sort-header
+                    class="table-img tbl-col-width-per-12"
+                    >Payment Mode</mat-header-cell
+                  >
+                  <mat-cell
+                    *matCellDef="let row; let i = index"
+                    [class.odd-row]="i % 2"
+                    [class.even-row]="!(i % 2)"
+                    class="column-nowrap tbl-col-width-per-12"
+                  >
+                    {{ row.paymentMode }}
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="isPaid">
+                  <mat-header-cell
+                    *matHeaderCellDef
+                    mat-sort-header
+                    class="table-img tbl-col-width-per-10"
+                    >Paid</mat-header-cell
+                  >
+                  <mat-cell
+                    *matCellDef="let row; let i = index"
+                    [class.odd-row]="i % 2"
+                    [class.even-row]="!(i % 2)"
+                    class="column-nowrap tbl-col-width-per-10"
+                  >
+                    <div *ngIf="row.isPaid === 'Y'">
+                      <span class="badge badge-pill badge-primary col-green"
+                        >YES</span
+                      >
+                    </div>
+                    <div *ngIf="row.isPaid === 'N'">
+                      <span class="badge badge-pill badge-primary col-red"
+                        >NO</span
+                      >
+                    </div>
+                  </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="createdBy">
+                  <mat-header-cell
+                    *matHeaderCellDef
+                    mat-sort-header
+                    class="table-img tbl-col-width-per-14"
+                    >Created By</mat-header-cell
+                  >
+                  <mat-cell
+                    *matCellDef="let row; let i = index"
+                    [class.odd-row]="i % 2"
+                    [class.even-row]="!(i % 2)"
+                    class="column-nowrap tbl-col-width-per-14"
+                  >
+                    {{ row.createdBy }}
+                  </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="viewSale">
+                  <mat-header-cell
+                    *matHeaderCellDef
+                    mat-sort-header
+                    class="table-img tbl-col-width-per-14"
+                    >View Sale</mat-header-cell
+                  >
+                  <mat-cell
+                    *matCellDef="let row; let i = index"
+                    [class.odd-row]="i % 2"
+                    [class.even-row]="!(i % 2)"
+                    (contextmenu)="onContextMenu($event, row)"
+                  >
+                    <button
+                      class="badge badge-solid-green btn purple btn btn-sm m-1"
+                      (click)="$event.stopPropagation(); viewSaleDetails(row)"
+                    >
+                      View Sale
+                    </button>
+                  </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="action">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header
+                    >Actions</mat-header-cell
+                  >
+                  <mat-cell
+                    *matCellDef="let row; let i = index"
+                    [class.odd-row]="i % 2"
+                    [class.even-row]="!(i % 2)"
+                    (contextmenu)="onContextMenu($event, row)"
+                  >
+                    <button
+                      mat-icon-button
+                      color="primary"
+                      (click)="$event.stopPropagation()"
+                      (click)="editCall(row)"
+                      class="tbl-action-btn"
+                    >
+                      <app-feather-icons
+                        matTooltip="Edit Price"
+                        [icon]="'edit'"
+                      ></app-feather-icons>
+                    </button>
+                    <button
+                      mat-icon-button
+                      color="accent"
+                      (click)="$event.stopPropagation()"
+                      (click)="deleteCall(row)"
+                      class="tbl-action-btn"
+                    >
+                      <app-feather-icons
+                        matTooltip="Delete Sale"
+                        [icon]="'trash-2'"
+                        [class]="'tbl-fav-delete'"
+                      ></app-feather-icons>
+                    </button>
+                  </mat-cell>
+                </ng-container>
+
+                <mat-header-row
+                  *matHeaderRowDef="displayedColumns"
+                ></mat-header-row>
+                <!-- <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row> -->
+                <mat-row
+                  *matRowDef="let row; columns: displayedColumns"
+                  (click)="customerDetailsCall(customer)"
+                  [style.cursor]="'pointer'"
+                  matRipple
+                >
+                </mat-row>
+                <mat-cell *matNoDataRow colspan="4">
+                  No data matching the filter "{{ input.value }}"</mat-cell
+                >
+              </mat-table>
+
+              <!-- Loading spinner -->
+              <div *ngIf="isLoading" class="tbl-spinner">
+                <mat-progress-spinner
+                  color="primary"
+                  [diameter]="50"
+                  mode="indeterminate"
+                >
+                </mat-progress-spinner>
+              </div>
+
+              <div class="tbl-spinner" *ngIf="data == false && !isLoading">
+                <h4>0 Records Found</h4>
+              </div>
+
+              <mat-paginator
+                #paginator
+                [pageIndex]="0"
+                [pageSize]="5"
+                [pageSizeOptions]="[5, 10, 25, 100]"
+              >
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+

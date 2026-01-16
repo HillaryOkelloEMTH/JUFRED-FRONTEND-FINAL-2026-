@@ -1,0 +1,22 @@
+<section class="content">
+    <div class="content-block">
+        <div class="block-header">
+            <app-breadcrumb [title]="'Invoices'" [items]="['Invoice']" [active_item]="'Invoice'">
+            </app-breadcrumb>
+        </div>
+        <mat-tab-group>
+            <mat-tab>
+                <ng-template mat-tab-label>
+                    Create Invoice
+                </ng-template>
+                <app-create-invoice></app-create-invoice>
+            </mat-tab>
+            <mat-tab>
+                <ng-template mat-tab-label>
+                    View Invoices
+                </ng-template>
+                <app-view-invoices></app-view-invoices>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+</section>

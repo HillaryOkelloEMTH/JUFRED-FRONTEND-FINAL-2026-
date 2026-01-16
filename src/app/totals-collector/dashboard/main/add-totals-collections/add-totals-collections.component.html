@@ -1,0 +1,189 @@
+<div class="content-block bg">
+    <div class="row clearfix bg">
+      <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+        <div class="card">
+          <div class="modalHeader">
+            <div class="editRowModal">
+              <div class="modalHeader clearfix">
+                <div class="modal-about">
+                  <div class="font-weight-bold p-t-5 font-17">
+                    Add Totals-Collections
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button mat-icon-button (click)="dialogRef.close()" aria-label="Close dialog">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+  
+          <div mat-dialog-content>
+            <form class="advance-form m-4" [formGroup]="addAccumulationForm">
+              <div class="row">
+                <mat-card>
+                  <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
+  
+                  <mat-card-title style="font-size: x-small;">Add Accumulations</mat-card-title>
+                  <mat-card-content>
+                    <div class="row">
+  
+                      <!-- Collector ID (Required) -->
+                      <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                          <mat-label>Select Collector</mat-label>
+                          <input matInput formControlName="collectorId" readonly required />
+                          <mat-icon matSuffix (click)="selectCollector()">search</mat-icon>
+                          <mat-error *ngIf="addAccumulationForm.get('collectorId').hasError('required')">
+                            Collector ID is required
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+  
+                      <!-- Milk Quantity (Required) -->
+                      <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                          <mat-label>Milk Quantity</mat-label>
+                          <input matInput formControlName="milkQuantity" required />
+                          <mat-error *ngIf="addAccumulationForm.get('milkQuantity').hasError('required')">
+                            Milk Quantity is required
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+  
+                      <!-- Session (Required) -->
+                      <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                          <mat-label>Select Session</mat-label>
+                          <mat-select formControlName="session" required>
+                            <mat-option value="session 1">Session 1</mat-option>
+                            <mat-option value="session 2">Session 2</mat-option>
+                            <mat-option value="session 3">Session 3</mat-option>
+                          </mat-select>
+                          <mat-error *ngIf="addAccumulationForm.get('session').hasError('required')">
+                            Session is required
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+
+                      <!-- Collection Date -->
+                     <!-- Collection Date -->
+                     <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Collection Date</mat-label>
+                      <input matInput [matDatepicker]="picker" formControlName="collectionDate" required/>
+                      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                      <mat-datepicker #picker></mat-datepicker>
+                      <mat-error *ngIf="addAccumulationForm.get('collectionDate').hasError('required')">
+                        Collection date is required
+                      </mat-error>
+                    </mat-form-field>
+                    
+                    
+                    
+  
+                      <!-- Optional Fields (no required attribute, no mat-error) -->
+                      <div class="row">
+                        <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0" *ngIf="showAccumulatorField">
+                          <mat-form-field class="example-full-width" appearance="outline">
+                            <mat-label>Accumulator Id</mat-label>
+                            <input matInput formControlName="accumulatorId" type="number" />
+                          </mat-form-field>
+                        </div>
+  
+                        <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0" *ngIf="showRouteField">
+                          <mat-form-field class="example-full-width mb-1" appearance="outline">
+                            <mat-label>Route</mat-label>
+                            <mat-select formControlName="routeFk">
+                              <mat-option *ngFor="let route of data.entity" [value]="route.id">
+                                {{ route.route }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+  
+                        <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                          <mat-form-field class="example-full-width" appearance="outline">
+                            <mat-label>Milk PH</mat-label>
+                            <input matInput formControlName="ph" />
+                          </mat-form-field>
+                        </div>
+  
+                        <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                          <mat-form-field class="example-full-width" appearance="outline">
+                            <mat-label>Milk Density</mat-label>
+                            <input matInput formControlName="density" />
+                          </mat-form-field>
+                        </div>
+  
+                        <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                          <mat-form-field class="example-full-width" appearance="outline">
+                            <mat-label>Milk Temperature</mat-label>
+                            <input matInput formControlName="temperature" />
+                          </mat-form-field>
+                        </div>
+  
+                        <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                          <mat-form-field class="example-full-width" appearance="outline">
+                            <mat-label>Resazurin</mat-label>
+                            <mat-select formControlName="resazurin">
+                              <mat-option value="Pink">Pink</mat-option>
+                              <mat-option value="Yellow">Yellow</mat-option>
+                              <mat-option value="blue">Blue</mat-option>
+                              <mat-option value="purple">Purple</mat-option>
+                              <mat-option value="white">White</mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+  
+                        <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                          <mat-form-field class="example-full-width" appearance="outline">
+                            <mat-label>Organoleptic Smell</mat-label>
+                            <mat-select formControlName="smell">
+                              <mat-option value="COWISH">Cowish</mat-option>
+                              <mat-option value="OFFSMELL">OffSmell</mat-option>
+                              <mat-option value="SPOILT">Spoilt</mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+  
+                        <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-0">
+                          <mat-form-field class="example-full-width" appearance="outline">
+                            <mat-label>Organoleptic Sight</mat-label>
+                            <mat-select formControlName="sight">
+                              <mat-option value="CREAMWHITE">Cream White</mat-option>
+                              <mat-option value="LIGHTWHITE">Light White</mat-option>
+                              <mat-option value="COLOURED">Coloured</mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                      </div>
+  
+                      <!-- Buttons -->
+                      <div class="row">
+                        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                          <div class="example-button-row">
+                            <button mat-raised-button color="warn" (click)="onClick()" tabindex="-1">
+                              Cancel
+                            </button>
+                            <button
+                              mat-raised-button
+                              color="primary"
+                              [disabled]="!addAccumulationForm.valid"
+                              (click)="onSubmit()">
+                              <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+                              <b>Submit</b>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+  
+                    </div>
+                  </mat-card-content>
+                </mat-card>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

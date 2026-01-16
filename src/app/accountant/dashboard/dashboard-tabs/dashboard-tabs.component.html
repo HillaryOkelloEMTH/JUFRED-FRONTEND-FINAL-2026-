@@ -1,0 +1,25 @@
+<section class="content">
+    <div class="content-block">
+        <div class="block-header">
+            <app-breadcrumb [title]="'Dashboard'" [items]="['Home']" [active_item]="'Dashboard'" *ngIf="index === 0">
+            </app-breadcrumb>
+            <app-breadcrumb [title] = "'Dashboard'" [items]="['Home']" [active_item]="'Dashboard'" *ngIf="index === 1">
+                <app-dailysales-linechart></app-dailysales-linechart>
+            </app-breadcrumb>
+        </div>
+        <mat-tab-group [(selectedIndex)]="index" (selectedTabChange)="onTabChange($event)">
+            <mat-tab>
+                <ng-template mat-tab-label>
+             Dashboard
+                </ng-template>
+         <app-sub-main></app-sub-main>
+            </mat-tab>
+            <mat-tab>
+                <ng-template mat-tab-label>
+                Dashboard
+                </ng-template>
+          <app-main></app-main>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+</section>

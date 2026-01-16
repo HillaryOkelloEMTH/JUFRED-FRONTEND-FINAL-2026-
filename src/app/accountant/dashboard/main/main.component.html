@@ -1,0 +1,155 @@
+ <div class="row">
+  <div class="col-lg-3 col-sm-4">
+    <div class="info-box7 bg-c-brown order-info-box7" matTooltip="total revenue">
+      <div class="info-box7-block">
+        <h4 class="m-b-20" style="display: flex; justify-content: space-between; align-items: center;">
+          Revenue (KES)
+          <i class="fa fa-money-bill"></i>
+        </h4>
+  
+        <div class="revenue-container">
+          <div class="revenue-item">
+            <span class="subtitle">Today</span>
+            <div class="revenue-value">{{ todayRevenueAmount | number:'1.0-0' }}</div>
+          </div>
+  
+          <div class="revenue-item">
+            <span class="subtitle">Weekly</span>
+            <div class="revenue-value">{{ weeklyRevenueAmount | number:'1.0-0'}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+            
+        <div class="col-lg-3 col-sm-4">
+          <div class="info-box7 bg-c-brown order-info-box7" matTooltip="total sales">
+            <div class="info-box7-block">
+              <h4 class="m-b-20" style="display: flex; justify-content: space-between; align-items: center;">
+                Total Sales
+                <i class="fa fa-chart-line"></i>
+              </h4>
+        
+              <div class="revenue-container">
+                <div class="revenue-item">
+                  <span class="subtitle">Today</span>
+                  <div class="revenue-value">{{ todaySalesAmount }}</div>
+                </div>
+        
+                <div class="revenue-item">
+                  <span class="subtitle">Weekly</span>
+                  <div class="revenue-value">{{ weeklySalesAmount }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-sm-4">
+          <div class="info-box7 bg-c-brown order-info-box7" matTooltip="paid amount">
+            <div class="info-box7-block">
+              <h4 class="m-b-20" style="display: flex; justify-content: space-between; align-items: center;">
+                Paid (KES)
+                <i class="fa fa-dollar-sign"></i>
+              </h4>
+        
+              <div class="revenue-container">
+                <div class="revenue-item">
+                  <span class="subtitle">Today</span>
+                  <div class="revenue-value">{{ todayPaidAmount | number:'1.0-0'}}</div>
+                </div>
+        
+                <div class="revenue-item">
+                  <span class="subtitle">Weekly</span>
+                  <div class="revenue-value">{{ weeklyPaidAmount | number:'1.0-0'}}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-sm-4">
+          <div class="info-box7 bg-c-brown order-info-box7" matTooltip="credit amount">
+            <div class="info-box7-block">
+              <h4 class="m-b-20" style="display: flex; justify-content: space-between; align-items: center;">
+                Credit (KES)
+                <i class="fa fa-credit-card"></i>
+              </h4>
+        
+              <div class="revenue-container">
+                <div class="revenue-item">
+                  <span class="subtitle">Today</span>
+                  <div class="revenue-value">{{ todayCreditAmount | number:'1.0-0'}}</div>
+                </div>
+        
+                <div class="revenue-item">
+                  <span class="subtitle">Weekly</span>
+                  <div class="revenue-value">{{ weeklyCreditAmount | number:'1.0-0'}}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+          
+          </div>
+          <div class="row">  
+            <div class="col-lg-3 col-sm-3">
+              <div class="custom-badge">
+                <div class="badge-text">  <h4 class="m-b-20" style="display: flex; justify-content: space-between; align-items: center;">
+                  Top Product (KES)
+                  <i class="fa fa-trophy top-product-icon"></i> 
+                </h4>   </div>
+                <div class="badge-details">
+                  <p class="revenue-value">{{topProduct.name}}</p> 
+                  <p class="revenue-value">{{topProduct.amount | number:'1.0-0'}}</p> 
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-3 col-sm-3">
+              <div class="custom-badge">
+                <div class="badge-text">
+                  <h4 class="m-b-20" style="display: flex; justify-content: space-between; align-items: center;">
+                    Top Category (KES)
+                    <i class="fa fa-award top-category-icon"></i> 
+                  </h4>
+                </div>
+                <div class="badge-details">
+                  <p class="revenue-value">{{topCategory.category}}</p> 
+                  <p class="revenue-value">{{topCategory.amount | number: '1.0-0'}}</p> 
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6 col-sm-6">
+              <div class="info-box7 bg-c-brown leaderboard-box">
+                <div class="info-box7-block">
+                  <h4 class="m-b-20" style="display: flex; justify-content: space-between; align-items: center;">
+                    Leaderboard
+                    <i class="fa fa-medal leaderboard-icon"></i> 
+                  </h4>
+            
+                  <div class="row mb-2 leaderboard-header">
+                    <div class="col-6">
+                      <strong class="subheading-color">Name</strong>
+                    </div>
+                    <div class="col-6 text-end">
+                      <strong class="subheading-color">Revenue</strong>
+                    </div>
+                  </div>
+               
+                   <div *ngFor="let salesperson of topSalespersons | slice:0:5; let i = index" class="row leaderboard-item">
+                   <div class="col-6 revenue-value">
+                      {{ i + 1 }}. {{ salesperson.name }}
+                    </div>
+    
+                    <div class="col-6 revenue-value text-end">
+                      {{ salesperson.revenue | currency: 'KSH ' : 'symbol' : '1.0-0' }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>            
+          </div>            
+
+
+
